@@ -5,4 +5,9 @@ class Solution(object):
         :type t: str
         :rtype: bool
         """
-        return sorted(s)==sorted(t)
+        freq={}
+        for x in s:
+            freq[x]=freq.get(x,0)+1
+        for x in t:
+            freq[x]=freq.get(x,0)-1
+        return all(v==0 for v in freq.values())
