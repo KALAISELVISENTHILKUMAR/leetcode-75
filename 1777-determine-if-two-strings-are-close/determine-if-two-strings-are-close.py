@@ -5,6 +5,8 @@ class Solution(object):
         :type word2: str
         :rtype: bool
         """
+        if len(word1)!=len(word2) or set(word1)!=set(word2):
+            return False
         freq1={}
         for i in range(len(word1)):
             x=word1[i]
@@ -14,6 +16,6 @@ class Solution(object):
             x=word2[i]
             freq2[x]=freq2.get(x,0)+1
 
-        if (set(word1)==set(word2)) and (sorted(freq1.values())==sorted(freq2.values())):
+        if sorted(freq1.values())==sorted(freq2.values()):
             return True
         return False
