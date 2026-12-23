@@ -1,9 +1,11 @@
 class Solution:
     def pivotIndex(self, nums: list[int]) -> int:
-        m=sum(nums)
+        total=sum(nums)
+        left=0
         for i in range(len(nums)):
-            left=sum(nums[:i])
-            right=m-left-nums[i]
+            right=total-left-nums[i]
             if left==right:
                 return i
+            else:
+                left+=nums[i]
         return -1
